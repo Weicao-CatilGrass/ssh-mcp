@@ -1,0 +1,36 @@
+[package]
+name = "ssh-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Expose a persistent SSH session to MCP agents over loopback HTTP"
+homepage = "https://github.com/Weicao-CatilGrass/ssh-mcp"
+authors = ["Weicao-CatilGrass <1992414357@qq.com>"]
+
+[dependencies]
+anyhow = "1"
+arg-picker = "0.4"
+async-stream = "0.3"
+axum = { version = "0.8", default-features = false, features = [
+    "http1",
+    "json",
+    "query",
+    "tokio",
+] }
+rand = "0.8"
+serde_json = "1"
+tokio = { version = "1", features = [
+    "fs",
+    "io-util",
+    "macros",
+    "net",
+    "process",
+    "rt",
+    "signal",
+    "sync",
+    "time",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
